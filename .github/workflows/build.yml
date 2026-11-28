@@ -1,8 +1,6 @@
 name: Build APK
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 
 jobs:
   build:
@@ -21,11 +19,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libffi-dev libssl-dev cmake
           pip install buildozer cython==0.29.36
-      - name: Unzip project
-        run: unzip -q WALIBRA_0_8_0_UNIFIED_ONLY.zip
+      - name: Locate project
+        run: |
+          echo "== repo files =="
+          find . -path ./.git -prune -o -type f -print | head -40
+          ZIP=$(find . -iname "*.zip" | head -1)
+          if [ -n "$ZIP" ]; then unzip -q "$ZIP" -d proj; fi
+          SPEC=$(find . -name buildozer.spec | head -1)
+          if [ -z "$SPEC" ]; then echo "buildozer.spec not found"; exit 1; fi
+          echo "PROJECT_DIR=$(dirname "$SPEC")" >> $GITHUB_ENV
       - name: Build
-        run: cd WALIBRA_unified && buildozer -v android debug
+        run: cd "$PROJECT_DIR" && buildozer -v android debug
       - uses: actions/upload-artifact@v4
         with:
           name: walibra-apk
-          path: WALIBRA_unified/bin/*.apk
+          path: ${{ env.PROJECT_DIR }}/bin/*.apk
