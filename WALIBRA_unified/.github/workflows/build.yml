@@ -1,0 +1,45 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments & build caches
+venv/
+.venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Buildozer & Android build artifacts
+.buildozer/
+bin/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Java / Gradle / IDE build outputs
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+.gradle/
+local.properties
+.idea/
+.vscode/
+
+# Logs, temporary files, and OS files
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
